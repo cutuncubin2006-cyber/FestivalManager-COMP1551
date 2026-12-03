@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>FestivalManager.Desktop</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Keep only Data\OperationsRepository.cs; ignore legacy root copy if present on disk. -->
+    <Compile Remove="OperationsRepository.cs" />
+    <!-- Reuse the exact domain, validation and persistence code from the tested console project.
+         Do not link Program.cs, ConsoleView.cs, or FestivalController.cs. -->
+    <Compile Include="..\FestivalManager\Models\*.cs" Link="Shared\Models\%(Filename)%(Extension)" />
+    <Compile Include="..\FestivalManager\Business\*.cs" Link="Shared\Business\%(Filename)%(Extension)" />
+    <Compile Include="..\FestivalManager\Data\*.cs" Link="Shared\Data\%(Filename)%(Extension)" />
+    <Compile Include="..\FestivalManager\Configuration\*.cs" Link="Shared\Configuration\%(Filename)%(Extension)" />
+    <PackageReference Include="MySqlConnector" Version="2.6.2" />
+    <Content Include="appsettings.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('appsettings.json')" />
+  </ItemGroup>
+</Project>
